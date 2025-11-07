@@ -1,0 +1,35 @@
+version: '3'
+services:
+  db:
+   image: postgres:9.4
+   restart: always
+   tty: true
+   volumes:
+     - .pgdata:/var/lib/postgresql/data
+   environment:
+     - POSTGRES_PASSWORD=root
+     - POSTGRES_DB=codeedu
+   ports:
+     - "5432:5432"
+   networks:
+     - app-network
+
+  myapp:
+   build: .
+   container_name: myapp
+   ports:
+     - "8080:8080"
+   environment:
+     - DB_HOST=db
+     - DB_PORT=5432
+     - DB_USER=postgres
+     - DB_PASSWORD=root
+     - DB_NAME=codeedu
+   depends_on:
+     - db
+   networks:
+     - app-network
+
+networks:
+  app-network:
+    driver: bridge

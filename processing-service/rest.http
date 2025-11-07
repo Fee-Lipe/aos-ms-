@@ -1,0 +1,33 @@
+### Health Check
+GET http://localhost:8081/health
+
+###
+
+### Authenticate User
+POST http://localhost:8081/authenticate
+Content-Type: application/json
+
+{
+  "email": "juninho@gmail.com",
+  "password": "123456"
+}
+
+###
+
+### Process User Activity (substitua {token} e {user_id})
+GET http://localhost:8081/api/process/user/1
+Authorization: Bearer 0a91a75d-b532-4209-9ba2-808b5b93ed1b
+
+###
+
+### Generate Users Report (substitua {token})
+GET http://localhost:8081/api/report/users
+Authorization: Bearer 0a91a75d-b532-4209-9ba2-808b5b93ed1b
+
+###
+
+### Process Batch (substitua {token})
+POST http://localhost:8081/api/process/batch
+Authorization: Bearer 0a91a75d-b532-4209-9ba2-808b5b93ed1b
+
+###

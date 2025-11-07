@@ -1,0 +1,46 @@
+### Health Check
+GET http://localhost:8082/health
+
+### Authenticate User
+POST http://localhost:8082/authenticate
+Content-Type: application/json
+
+{
+  "email": "john@example.com",
+  "password": "password123"
+}
+
+### Get Users Report (JSON)
+GET http://localhost:8082/api/report/users?format=json
+Authorization: Bearer YOUR_TOKEN_HERE
+
+### Get Users Report (CSV)
+GET http://localhost:8082/api/report/users?format=csv
+Authorization: Bearer YOUR_TOKEN_HERE
+
+### Get Users Report (HTML)
+GET http://localhost:8082/api/report/users?format=html
+Authorization: Bearer YOUR_TOKEN_HERE
+
+### Get User Report by ID
+GET http://localhost:8082/api/report/user/1?format=json
+Authorization: Bearer YOUR_TOKEN_HERE
+
+### Get Full Report (JSON)
+GET http://localhost:8082/api/report/full?format=json
+Authorization: Bearer YOUR_TOKEN_HERE
+
+### Get Full Report (CSV)
+GET http://localhost:8082/api/report/full?format=csv
+Authorization: Bearer YOUR_TOKEN_HERE
+
+### Get Full Report (HTML)
+GET http://localhost:8082/api/report/full?format=html
+Authorization: Bearer YOUR_TOKEN_HERE
+
+### Get Statistics Report
+GET http://localhost:8082/api/report/statistics?format=json
+Authorization: Bearer YOUR_TOKEN_HERE
+
+### 
+GET http://localhost:8082/health
